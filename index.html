@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AddTrak — Add Your Qualifying Buys. Trak Your Savings. Lower Your Dues.</title>
+  <meta name="description" content="AddTrak connects local stores and everyday shoppers through automated purchase rewards. Shoppers earn cash credits toward annual membership fees—and businesses launch a membership platform starting at $19.95/year." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              900: '#064e3b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-brand-500 selection:text-white">
+
+  <!-- 1. Top Navigation Bar -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-2.5 group">
+          <div class="w-9 h-9 rounded-xl bg-brand-600 flex items-center justify-center text-white font-extrabold text-lg shadow-sm group-hover:bg-brand-700 transition">
+            AT
+          </div>
+          <div class="flex flex-col">
+            <span class="text-xl font-extrabold tracking-tight text-slate-900 leading-none">AddTrak</span>
+            <span class="text-[11px] font-medium text-slate-500 tracking-wide">addtrak.com</span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+          <a href="#how-it-works" class="hover:text-brand-600 transition">How It Works</a>
+          <a href="#audience-tabs" onclick="switchAudience('shopper')" class="hover:text-brand-600 transition">For Shoppers</a>
+          <a href="#audience-tabs" onclick="switchAudience('business')" class="hover:text-brand-600 transition">For Businesses</a>
+          <a href="#pricing" class="hover:text-brand-600 transition">Pricing</a>
+          <a href="#faq" class="hover:text-brand-600 transition">FAQ</a>
+        </nav>
+
+        <!-- Primary CTAs -->
+        <div class="hidden md:flex items-center gap-3">
+          <a href="#login" class="px-4 py-2 text-sm font-semibold text-slate-700 hover:text-slate-900 rounded-lg border border-slate-300 hover:bg-slate-100 transition">
+            Log In
+          </a>
+          <a href="#pricing" class="px-4 py-2 text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 rounded-lg shadow-sm transition">
+            Start for $19.95/yr
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-5 space-y-3">
+      <a href="#how-it-works" class="block py-2 text-sm font-medium text-slate-700">How It Works</a>
+      <a href="#audience-tabs" onclick="switchAudience('shopper')" class="block py-2 text-sm font-medium text-slate-700">For Shoppers</a>
+      <a href="#audience-tabs" onclick="switchAudience('business')" class="block py-2 text-sm font-medium text-slate-700">For Businesses</a>
+      <a href="#pricing" class="block py-2 text-sm font-medium text-slate-700">Pricing</a>
+      <a href="#faq" class="block py-2 text-sm font-medium text-slate-700">FAQ</a>
+      <div class="pt-2 flex flex-col gap-2">
+        <a href="#login" class="w-full text-center px-4 py-2.5 text-sm font-semibold text-slate-700 border border-slate-300 rounded-lg">Log In</a>
+        <a href="#pricing" class="w-full text-center px-4 py-2.5 text-sm font-semibold text-white bg-brand-600 rounded-lg">Start for $19.95/yr</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. Hero Section -->
+  <section class="relative overflow-hidden bg-gradient-to-b from-white via-slate-50 to-slate-100 pt-14 pb-20 lg:pt-20 lg:pb-28 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-xs font-bold tracking-wider uppercase mb-6">
+            <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
+            Automated Membership Rewards
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.1] mb-6">
+            Add Your Qualifying Buys. <span class="text-brand-600">Trak Your Savings.</span> Lower Your Dues.
+          </h1>
+
+          <p class="text-lg sm:text-xl text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+            AddTrak connects local stores and everyday shoppers through automated purchase rewards. Shoppers buy select items to earn cash credits toward annual membership fees—and businesses launch a complete membership platform starting at <strong class="text-slate-900 font-semibold">$19.95/year</strong>.
+          </p>
+
+          <!-- Dual CTAs -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <a href="#audience-tabs" onclick="switchAudience('shopper')" class="w-full sm:w-auto px-7 py-4 text-base font-bold text-white bg-brand-600 hover:bg-brand-700 rounded-xl shadow-md hover:shadow-lg transition text-center">
+              Download the App &amp; Start Saving
+            </a>
+            <a href="#pricing" class="w-full sm:w-auto px-7 py-4 text-base font-bold text-slate-900 bg-white hover:bg-slate-100 border border-slate-300 rounded-xl shadow-sm transition text-center">
+              Launch Your Store — $19.95/yr
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Visual Mockup (Shopper Meter + Merchant Admin Card) -->
+        <div class="lg:col-span-5">
+          <div class="relative mx-auto max-w-md">
+            <!-- Shopper App Card -->
+            <div class="bg-slate-900 text-white rounded-3xl p-6 shadow-2xl border border-slate-800">
+              <div class="flex items-center justify-between mb-5">
+                <div>
+                  <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Shopper Savings Meter</p>
+                  <p class="text-lg font-bold text-white">Next Calendar Year Dues</p>
+                </div>
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-brand-500/20 text-brand-400 border border-brand-500/30">
+                  Active Member
+                </span>
+              </div>
+
+              <!-- Fee Reduction Box -->
+              <div class="bg-slate-800/90 rounded-2xl p-4 mb-5 border border-slate-700/80">
+                <div class="flex items-baseline justify-between mb-1">
+                  <span class="text-xs text-slate-400">Standard Annual Fee</span>
+                  <span class="text-sm text-slate-400 line-through">$60.00</span>
+                </div>
+                <div class="flex items-baseline justify-between mb-3">
+                  <span class="text-sm font-medium text-brand-400">Rewards Earned (-$37.50)</span>
+                  <span class="text-3xl font-extrabold text-white">$22.50 <span class="text-xs font-normal text-slate-400">due</span></span>
+                </div>
+                <!-- Progress Bar -->
+                <div class="w-full bg-slate-700 rounded-full h-2.5 overflow-hidden">
+                  <div class="bg-brand-500 h-2.5 rounded-full" style="width: 62.5%"></div>
+                </div>
+                <p class="text-[11px] text-slate-400 mt-2">62.5% of next year's dues covered by qualifying buys</p>
+              </div>
+
+              <!-- Recent Qualifying Buys -->
+              <div class="space-y-2.5">
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Recent Qualifying Buys</p>
+                <div class="flex items-center justify-between bg-slate-800/50 px-3.5 py-2.5 rounded-xl border border-slate-800">
+                  <div>
+                    <p class="text-sm font-semibold text-white">Organic Roast Coffee 2lb</p>
+                    <p class="text-xs text-slate-400">Valley Market • Verified</p>
+                  </div>
+                  <span class="text-sm font-bold text-brand-400">+$4.50</span>
+                </div>
+                <div class="flex items-center justify-between bg-slate-800/50 px-3.5 py-2.5 rounded-xl border border-slate-800">
+                  <div>
+                    <p class="text-sm font-semibold text-white">Synthetic Oil Change Bundle</p>
+                    <p class="text-xs text-slate-400">Main St. Auto Club • Verified</p>
+                  </div>
+                  <span class="text-sm font-bold text-brand-400">+$12.00</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating Merchant Admin Badge -->
+            <div class="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:-left-6 bg-white rounded-2xl p-4 shadow-xl border border-slate-200 max-w-xs">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center font-bold shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-wider text-brand-700">Merchant Admin</p>
+                  <p class="text-sm font-bold text-slate-900">3 Featured Items Active</p>
+                  <p class="text-xs text-slate-500">Automated tracking • $19.95/yr plan</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Value Proposition Bar (The Win-Win Loop) -->
+  <section class="py-16 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- Shoppers Column -->
+        <div class="rounded-2xl bg-slate-50 p-8 border border-slate-200">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-100 text-brand-800 mb-4">
+            For Shoppers
+          </span>
+          <div class="space-y-6">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900 mb-1">Lower Next Year's Fees</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                Every qualifying item you buy knocks real dollars off your upcoming annual membership renewal.
+              </p>
+            </div>
+            <div class="border-t border-slate-200 pt-5">
+              <h3 class="text-lg font-bold text-slate-900 mb-1">Not a Member Yet? Earn Your Way In</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                Buy qualifying items today and apply your earned rewards toward your very first membership.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Small Businesses Column -->
+        <div class="rounded-2xl bg-slate-900 text-white p-8 border border-slate-800">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-500/20 text-brand-400 border border-brand-500/30 mb-4">
+            For Small Businesses
+          </span>
+          <div class="space-y-6">
+            <div>
+              <h3 class="text-lg font-bold text-white mb-1">Launch From $19.95/Year</h3>
+              <p class="text-slate-300 text-sm leading-relaxed">
+                Set up an automated membership program without expensive custom software or manual spreadsheets.
+              </p>
+            </div>
+            <div class="border-t border-slate-800 pt-5">
+              <h3 class="text-lg font-bold text-white mb-1">Move Select Inventory Fast</h3>
+              <p class="text-slate-300 text-sm leading-relaxed">
+                Spotlight specific products or promotions in the AddTrak app to bring buyers directly into your store.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Interactive Audience Switcher: How It Works -->
+  <section id="how-it-works" class="py-20 bg-slate-50 border-b border-slate-200">
+    <div id="audience-tabs" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-24">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">
+          How AddTrak Works
+        </h2>
+        <p class="text-lg text-slate-600 mb-8">
+          Choose your role below to see how automated purchase rewards connect local storefronts with recurring members.
+        </p>
+
+        <!-- Toggle Switcher -->
+        <div class="inline-flex p-1.5 rounded-2xl bg-slate-200/80 border border-slate-300">
+          <button
+            id="tab-shopper"
+            type="button"
+            onclick="switchAudience('shopper')"
+            class="px-6 py-3 rounded-xl text-sm font-bold transition bg-white text-slate-900 shadow-sm"
+          >
+            I'm a Shopper
+          </button>
+          <button
+            id="tab-business"
+            type="button"
+            onclick="switchAudience('business')"
+            class="px-6 py-3 rounded-xl text-sm font-bold transition text-slate-600 hover:text-slate-900"
+          >
+            I'm a Business Owner
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab A: For Shoppers -->
+      <div id="panel-shopper" class="bg-white rounded-3xl p-8 sm:p-10 border border-slate-200 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 mb-8 border-b border-slate-200">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-600">For Shoppers</span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Shop Smart, Pay Less for Membership</h3>
+          </div>
+          <a href="#pricing" class="inline-flex justify-center px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold transition shrink-0">
+            Get the Free Shopper App
+          </a>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <div class="w-9 h-9 rounded-lg bg-brand-600 text-white font-extrabold flex items-center justify-center mb-4">1</div>
+            <h4 class="font-bold text-slate-900 mb-2">Discover Qualifying Items</h4>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Open the AddTrak app to browse select sale items and featured products from participating local businesses and membership clubs.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <div class="w-9 h-9 rounded-lg bg-brand-600 text-white font-extrabold flex items-center justify-center mb-4">2</div>
+            <h4 class="font-bold text-slate-900 mb-2">Add Your Qualifying Buys</h4>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Purchase the featured items in-store and log your qualifying buy in the app in seconds.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <div class="w-9 h-9 rounded-lg bg-brand-600 text-white font-extrabold flex items-center justify-center mb-4">3</div>
+            <h4 class="font-bold text-slate-900 mb-2">Trak Your Savings Automatically</h4>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Watch your points and cash rewards stack up in real time inside your AddTrak dashboard.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-brand-50 border border-brand-200">
+            <div class="w-9 h-9 rounded-lg bg-brand-700 text-white font-extrabold flex items-center justify-center mb-4">4</div>
+            <h4 class="font-bold text-slate-900 mb-2">Lower Your Annual Dues</h4>
+            <ul class="text-sm text-slate-700 space-y-2 leading-relaxed">
+              <li><strong class="text-slate-900">Already a member?</strong> Cash rewards apply toward lowering next calendar year's fee.</li>
+              <li><strong class="text-slate-900">Not a member yet?</strong> Apply earned rewards to discount your initial dues when you join.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab B: For Small Businesses -->
+      <div id="panel-business" class="hidden bg-white rounded-3xl p-8 sm:p-10 border border-slate-200 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 mb-8 border-b border-slate-200">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-600">For Small Businesses</span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Turn Casual Buyers Into Annual Members</h3>
+          </div>
+          <a href="#pricing" class="inline-flex justify-center px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold transition shrink-0">
+            Launch Store — $19.95/yr
+          </a>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <div class="w-9 h-9 rounded-lg bg-slate-900 text-white font-extrabold flex items-center justify-center mb-4">1</div>
+            <h4 class="font-bold text-slate-900 mb-2">Set Up Your Platform ($19.95/yr)</h4>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Create your business membership profile in minutes. AddTrak acts as your automated back-office admin.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <div class="w-9 h-9 rounded-lg bg-slate-900 text-white font-extrabold flex items-center justify-center mb-4">2</div>
+            <h4 class="font-bold text-slate-900 mb-2">Choose Select Items to Promote</h4>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Pick the exact products, bundles, or seasonal items you want to move. You stay in control of margins and reward amounts.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <div class="w-9 h-9 rounded-lg bg-slate-900 text-white font-extrabold flex items-center justify-center mb-4">3</div>
+            <h4 class="font-bold text-slate-900 mb-2">Reach Local Buyers Automatically</h4>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              AddTrak shares your qualifying items directly with active shoppers looking to earn rewards toward their memberships.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-brand-50 border border-brand-200">
+            <div class="w-9 h-9 rounded-lg bg-brand-700 text-white font-extrabold flex items-center justify-center mb-4">4</div>
+            <h4 class="font-bold text-slate-900 mb-2">Drive Foot Traffic &amp; Renewals</h4>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Shoppers visit your store to buy qualifying items, boosting unit sales while building earned credit that encourages them to renew next year.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Feature Deep-Dive Grid -->
+  <section class="py-20 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">
+          Everything Automated. Zero Busywork.
+        </h2>
+        <p class="text-lg text-slate-600">
+          AddTrak handles the tracking, math, and notifications so stores can focus on selling and shoppers can focus on saving.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Feature 1 -->
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-brand-300 transition">
+          <div class="w-11 h-11 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Automated Fee Offsets</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Rewards convert directly into membership dues deductions—no confusing gift card codes or manual coupon clipping.
+          </p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-brand-300 transition">
+          <div class="w-11 h-11 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Pre-Membership Onboarding</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Prospective members can earn rewards before paying dues, lowering the upfront barrier to joining.
+          </p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-brand-300 transition">
+          <div class="w-11 h-11 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Targeted Item Promotions</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Instead of discounting your entire catalog, highlight specific high-margin or high-volume items to drive store visits.
+          </p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-brand-300 transition">
+          <div class="w-11 h-11 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Real-Time Savings Tracker</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Shoppers see their exact progress toward a reduced or covered renewal fee after every qualifying purchase.
+          </p>
+        </div>
+
+        <!-- Feature 5 -->
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-brand-300 transition">
+          <div class="w-11 h-11 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Hands-Free Merchant Admin</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            AddTrak tracks qualifying purchases, calculates balances, and manages member statuses automatically.
+          </p>
+        </div>
+
+        <!-- Feature 6 -->
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-brand-300 transition">
+          <div class="w-11 h-11 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Built for Local &amp; Independent Stores</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Tailored for specialty grocers, fitness studios, auto shops, supply stores, and community clubs.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Simple, Transparent Pricing -->
+  <section id="pricing" class="py-20 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">
+          Start a Membership Platform for Less Than $20 a Year
+        </h2>
+        <p class="text-lg text-slate-600">
+          No enterprise contracts. Launch your automated membership program today and scale as your member base grows.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8 items-stretch">
+        <!-- Starter Business Plan -->
+        <div class="rounded-3xl bg-white p-8 sm:p-10 border-2 border-brand-600 shadow-lg flex flex-col justify-between relative">
+          <span class="absolute -top-3.5 right-6 px-3.5 py-1 rounded-full bg-brand-600 text-white text-xs font-bold uppercase tracking-wider">
+            Small Business Plan
+          </span>
+          <div>
+            <h3 class="text-xl font-bold text-slate-900">Starter Business Platform</h3>
+            <div class="mt-4 mb-6 flex items-baseline gap-1">
+              <span class="text-5xl font-extrabold text-slate-900">$19.95</span>
+              <span class="text-slate-500 font-medium">/ year</span>
+            </div>
+            <ul class="space-y-3.5 text-sm text-slate-700 mb-8">
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-brand-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>
+                <span>Automated AddTrak admin dashboard</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-brand-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>
+                <span>Select qualifying item listings &amp; promotions</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-brand-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>
+                <span>Automatic member reward &amp; renewal tracking</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-brand-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>
+                <span>In-app item sharing with local shoppers</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-brand-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>
+                <span>Pre-member reward credit onboarding</span>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <a href="#signup-business" class="block w-full text-center px-6 py-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-base shadow-sm transition">
+              Start Your Business Plan
+            </a>
+            <p class="text-xs text-slate-400 text-center mt-3">
+              Standard payment processor rates may apply if collecting dues online.
+            </p>
+          </div>
+        </div>
+
+        <!-- Shopper App -->
+        <div class="rounded-3xl bg-white p-8 sm:p-10 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold uppercase tracking-wider mb-3">
+              For Everyday Buyers
+            </span>
+            <h3 class="text-xl font-bold text-slate-900">AddTrak Shopper App</h3>
+            <div class="mt-4 mb-6 flex items-baseline gap-1">
+              <span class="text-5xl font-extrabold text-slate-900">Free</span>
+              <span class="text-slate-500 font-medium">for shoppers</span>
+            </div>
+            <ul class="space-y-3.5 text-sm text-slate-700 mb-8">
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-brand-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>
+                <span>Browse local qualifying sale items</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-brand-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>
+                <span>Add qualifying buys &amp; track points/cash</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-brand-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>
+                <span>Apply rewards toward next calendar year's dues</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-brand-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>
+                <span>Earn initial membership discounts before joining</span>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <a href="#signup-shopper" class="block w-full text-center px-6 py-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-base transition">
+              Get the AddTrak App
+            </a>
+            <p class="text-xs text-slate-400 text-center mt-3">
+              Available on mobile and web browsers.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Frequently Asked Questions (FAQ Accordion) -->
+  <section id="faq" class="py-20 bg-white">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
+          Frequently Asked Questions
+        </h2>
+        <p class="text-slate-600">Everything you need to know about earning rewards and running an AddTrak store.</p>
+      </div>
+
+      <div class="space-y-4">
+        <!-- FAQ 1 -->
+        <details class="group rounded-2xl bg-slate-50 border border-slate-200 p-6 [&_summary::-webkit-details-marker]:hidden" open>
+          <summary class="flex items-center justify-between cursor-pointer font-bold text-slate-900 text-base">
+            <span>How do current members use their rewards?</span>
+            <span class="ml-4 shrink-0 text-slate-500 group-open:rotate-180 transition-transform">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+            </span>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+            When you buy qualifying items listed by your membership store or club, your points and cash rewards accumulate in your AddTrak account and apply directly toward lowering next calendar year's membership fee.
+          </p>
+        </details>
+
+        <!-- FAQ 2 -->
+        <details class="group rounded-2xl bg-slate-50 border border-slate-200 p-6 [&_summary::-webkit-details-marker]:hidden">
+          <summary class="flex items-center justify-between cursor-pointer font-bold text-slate-900 text-base">
+            <span>Can I use AddTrak if I don't have an annual membership yet?</span>
+            <span class="ml-4 shrink-0 text-slate-500 group-open:rotate-180 transition-transform">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+            </span>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+            Yes. You can browse participating businesses, purchase qualifying items, and earn reward credits first—then apply those rewards to lower your initial annual membership dues
